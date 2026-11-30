@@ -46,3 +46,7 @@ Review desktop and narrow/mobile layouts, menu opening and Escape dismissal, FAQ
 - [NHS: low sperm count](https://www.nhs.uk/conditions/low-sperm-count/)
 
 The pages offer general information and consultation routes, not individual diagnoses, prescriptions or guaranteed outcomes.
+
+## Consultation clarity, 30 November 2026
+
+The clinic owner confirmed a ₹500 first-consultation fee. The homepage, contact page and four consultation pages now show it. Follow-up and investigation charges are not promised to be included. Agra and premature-ejaculation pages add clearer location information and Hindi explanations of the visit and appointment process. Contact routes, consultation hours, tracking, clinical scope and the optional assessment remain unchanged. These content changes do not guarantee an improvement in Google Ads rank or Quality Score.
