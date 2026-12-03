@@ -9,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 LANDINGS = {"sexologist-agra.html", "premature-ejaculation-agra.html", "erectile-dysfunction-agra.html", "contact.html", "male-fertility-agra.html"}
-ACCESS_PAGES = {"index.html", "about.html", "online-consultation.html", "appointment-request.html", "privacy.html", "blog-online-sexologist-consultation.html"}
+ACCESS_PAGES = {"sexual-response-animation.html", "index.html", "about.html", "online-consultation.html", "appointment-request.html", "privacy.html", "blog-online-sexologist-consultation.html"}
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 errors = []
 

@@ -54,3 +54,11 @@ The clinic owner confirmed a ₹500 first-consultation fee. The homepage, contac
 ## Logo kit refresh, 3 December 2026
 
 All 25 pages use the owner's supplied AIHSH Infinity full-name SVG in the header and footer. `brand.css` sizes the vector logo responsively across both existing page layouts. The original orange and slate colours, outlined lettering and proportions are preserved. The square app-icon artwork supplies the SVG/PNG/ICO favicons, Apple touch icon and 192/512-pixel shortcut icons in `site.webmanifest`. The standalone symbol is also refreshed. No service worker or app installation requirement is added; the website opens normally in a browser. The clinical text, prices, contact links and conversion tracking are unchanged.
+
+## Sexual response animation, 3 December 2026
+
+`sexual-response-animation.html` is a separate patient-education page linked from the existing Guides index (`blog.html`). Its eight chapters cover hormonal support, stimulation, NO/cGMP signalling, cavernous blood flow, PDE5 inhibition, emission, expulsion/orgasm and recovery. The homepage does not embed or load the animation.
+
+Page-only `sexual-response.css` and `sexual-response.js` provide chapter navigation, pause/resume/replay and separate sildenafil/tadalafil mechanism comparisons. Playback stops after the final chapter, pauses when the page is hidden or off screen, and respects reduced-motion preferences. The initial diagram and a complete transcript remain available without JavaScript. Clinical references are included; the guide does not provide doses or individualized treatment advice.
+
+The shared contact routes, appointment form and measurement script are unchanged. Verify `node --check sexual-response.js`, the existing contact/form tests and `python3 tests/check_site.py` before release.
