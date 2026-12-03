@@ -62,3 +62,12 @@ All 25 pages use the owner's supplied AIHSH Infinity full-name SVG in the header
 Page-only `sexual-response.css` and `sexual-response.js` provide chapter navigation, pause/resume/replay and separate sildenafil/tadalafil mechanism comparisons. Playback stops after the final chapter, pauses when the page is hidden or off screen, and respects reduced-motion preferences. The initial diagram and a complete transcript remain available without JavaScript. Clinical references are included; the guide does not provide doses or individualized treatment advice.
 
 The shared contact routes, appointment form and measurement script are unchanged. Verify `node --check sexual-response.js`, the existing contact/form tests and `python3 tests/check_site.py` before release.
+
+
+## Animations navigation and sperm-health guide
+
+`animations.html` is the dedicated navigation destination for the sexual-response and sperm-health guides. All page headers link to it. The homepage contains only the navigation link, never either animation.
+
+`sperm-health-animation.html` loads `fertility-animation.js` and `animations.css` only on relevant educational pages. Ten chapters explain sperm transport, obstructive and non-obstructive azoospermia, hormonal causes, oligozoospermia, asthenozoospermia, teratozoospermia, OAT, cryptozoospermia and necrozoospermia. The NOA scene has three selectable tissue patterns. Numbers and particles are expressly schematic, not patient measurements.
+
+The guide offers pause/replay, chapter selection, previous/next, reduced-motion support, and a static transcript. Playback pauses when hidden/off-screen and stops at the end. No report upload, diagnosis, treatment prediction, or third-party animation dependency is introduced. Reference values are labelled as population percentiles, not fertility cut-offs. Existing appointment and measurement scripts are unchanged.
