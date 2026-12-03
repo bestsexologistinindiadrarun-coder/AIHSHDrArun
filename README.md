@@ -50,3 +50,7 @@ The pages offer general information and consultation routes, not individual diag
 ## Consultation clarity, 30 November 2026
 
 The clinic owner confirmed a ₹500 first-consultation fee. The homepage, contact page and four consultation pages now show it. Follow-up and investigation charges are not promised to be included. Agra and premature-ejaculation pages add clearer location information and Hindi explanations of the visit and appointment process. Contact routes, consultation hours, tracking, clinical scope and the optional assessment remain unchanged. These content changes do not guarantee an improvement in Google Ads rank or Quality Score.
+
+## Logo kit refresh, 3 December 2026
+
+All 25 pages use the owner's supplied AIHSH Infinity full-name SVG in the header and footer. `brand.css` sizes the vector logo responsively across both existing page layouts. The original orange and slate colours, outlined lettering and proportions are preserved. The square app-icon artwork supplies the SVG/PNG/ICO favicons, Apple touch icon and 192/512-pixel shortcut icons in `site.webmanifest`. The standalone symbol is also refreshed. No service worker or app installation requirement is added; the website opens normally in a browser. The clinical text, prices, contact links and conversion tracking are unchanged.

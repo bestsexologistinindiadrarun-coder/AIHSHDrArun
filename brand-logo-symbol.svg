@@ -1,19 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 480" role="img" aria-labelledby="logo-title">
-  <title id="logo-title">Advanced Institute of Hormonal and Sexual Health</title>
-
-  <!-- Female symbol — orange left ring -->
-  <circle cx="170" cy="200" r="108" fill="none" stroke="#E8541A" stroke-width="32"/>
-  <!-- Female cross — vertical -->
-  <line x1="170" y1="308" x2="170" y2="428" stroke="#E8541A" stroke-width="32" stroke-linecap="round"/>
-  <!-- Female cross — horizontal bar -->
-  <line x1="126" y1="384" x2="214" y2="384" stroke="#E8541A" stroke-width="32" stroke-linecap="round"/>
-
-  <!-- Male symbol — slate right ring -->
-  <circle cx="316" cy="200" r="108" fill="none" stroke="#465879" stroke-width="32"/>
-  <!-- Male arrow — diagonal shaft -->
-  <line x1="394" y1="124" x2="476" y2="44" stroke="#465879" stroke-width="32" stroke-linecap="round"/>
-  <!-- Male arrowhead — horizontal -->
-  <line x1="476" y1="44" x2="422" y2="44" stroke="#465879" stroke-width="32" stroke-linecap="round"/>
-  <!-- Male arrowhead — vertical -->
-  <line x1="476" y1="44" x2="476" y2="98" stroke="#465879" stroke-width="32" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="202" height="142" viewBox="0 0 202 142" role="img" aria-labelledby="title desc">
+  <title id="title">Advanced Institute of Hormonal and Sexual Health</title>
+  <desc id="desc">Two linked loops with a plus beneath the left loop and an arrow rising from the right. The plus and right loop share the original slate grey. The left loop and arrow are orange.</desc>
+  <path id="upper-right-arrow" fill="#F46713" d="M161 31.5 L181.5 11 L161 11 L172 0 L199 0 L202 3 L202 30 L191 41 L191 20.5 L170.5 41 L161 31.5 Z"/>
+  <path id="lower-left-plus" fill="#47566C" d="M32.5 96 L58 96 C53.8 99 51 102.8 51 108 L51 115 L71 115 L71 123 L68 126 L51 126 L51 139 L48 142 L39.5 142 L39.5 126 L19.5 126 L19.5 118 L22.5 115 L39.5 115 L39.5 108 C39.5 102.8 37 99.3 32.5 96 Z"/>
+  <path id="left-loop" fill="#F46713" d="M86.8 39.5 C79.5 27.1 69.1 20 52.8 20 L38.8 20 C15.1 20 0 35.1 0 58.7 L0 65.3 C0 89 15.7 104 39.5 104 L48.5 104 C71.4 104 83.5 88.6 101 67.9 L101.25 67.605 L87.25 55.805 L87 56.1 C72.7 73 64 83.3 47.2 83.3 L43.4 83.3 C28.1 83.3 20.7 75.5 20.7 62 C20.7 48.4 29.7 40.4 44.8 40.4 L48 40.4 C61.4 40.4 70.8 45.6 76.25 52.4 L86.8 39.5 Z"/>
+  <path id="rising-bridge-and-right-loop" fill="#47566C" d="M101.2 84.5 C108.5 96.9 118.9 104 135.2 104 L149.2 104 C172.9 104 188 88.9 188 65.3 L188 58.7 C188 35 172.3 20 148.5 20 L139.5 20 C116.6 20 104.5 35.4 87 56.1 L101 67.9 C115.3 51 124 40.7 140.8 40.7 L144.6 40.7 C159.9 40.7 167.3 48.5 167.3 62 C167.3 75.6 158.3 83.6 143.2 83.6 L140 83.6 C126.6 83.6 117.2 78.4 111.75 71.6 L101.2 84.5 Z"/>
 </svg>

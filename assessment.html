@@ -5,22 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dr. Arun Kumar | Male Sexual Health, Hormones & Fertility</title>
 <meta name="description" content="Confidential allopathic care for male sexual health, hormonal health and fertility concerns with Dr. Arun Kumar in Agra.">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" href="favicon.ico?v=20261203" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20261203">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#47566C">
 <link rel="stylesheet" href="styles.css?v=20261018-contact-2">
+<link rel="stylesheet" href="brand.css?v=20261203">
 </head>
 <body>
 <header class="topbar">
   <div class="container nav-wrap">
-    <a class="brand" href="index.html" aria-label="Home">
-      <span class="logo"><img src="brand-logo-symbol.svg" alt="Advanced Institute of Hormonal and Sexual Health logo"></span>
-      <span><strong>Dr. Arun Kumar</strong><small>MBBS, MD, DSM, FECSM | Male Sexual Health</small></span>
-    </a>
+    <a class="brand" href="index.html" aria-label="Advanced Institute of Hormonal and Sexual Health home"><img class="brand-logo" src="brand-logo.svg" width="609" height="142" alt="Advanced Institute of Hormonal and Sexual Health"></a>
     <nav class="main-nav" aria-label="Main navigation"><a class="" href="index.html">Home</a><a class="active" href="assessment.html">Assessment</a><a class="" href="treatments.html">Treatments</a><a class="" href="blog.html">Blog</a><a class="" href="about.html">About</a><a class="" href="contact.html">Contact</a></nav>
     <a class="whatsapp" href="https://wa.me/919927005959" target="_blank" rel="noopener">WhatsApp +91 99270 05959</a>
   </div>
 </header>
 <main><section><div class="container"><h1 class="section-title">Private ED & PE Self-Assessment</h1><p class="section-sub">Fill your details and questionnaire, then submit once to send the full screening summary and appointment request on WhatsApp.</p><div class="panel"><div class="grid-3"><div><h3>Step 1: Your Details</h3><label for="patientName">Your name</label><input id="patientName" type="text" placeholder="Enter your name" autocomplete="name" required><label for="patientPhone">Mobile number</label><input id="patientPhone" type="tel" inputmode="tel" placeholder="Enter mobile number" autocomplete="tel" required><label for="ageRange">Age range</label><select id="ageRange" required><option value="">Select</option><option>18-25</option><option>26-35</option><option>36-45</option><option>46-60</option><option>60+</option></select><label for="primaryConcern">Main concern</label><select id="primaryConcern" required><option value="">Select</option><option>Erectile Dysfunction</option><option>Premature Ejaculation</option><option>Low Libido</option><option>Nightfall / Dhatu concern</option><option>Fertility / semen concern</option><option>Hormone / testosterone concern</option><option>Other sexual health concern</option></select><label>Gender</label><input value="Male" disabled><label class="privacy"><input type="checkbox" id="consentCheck"> I consent to share my details and screening result with the clinic on WhatsApp for appointment scheduling.</label></div><div><h3>Step 2: IIEF-5 Assessment</h3><p class="section-sub">Over the past 6 months.</p><div id="iiefQuestions"></div></div><div><h3>Step 3: PEDT Assessment</h3><div id="pedtQuestions"></div></div></div><button class="btn green" style="width:100%;margin-top:18px" onclick="submitAssessmentWhatsApp()">Submit Assessment on WhatsApp</button><div id="resultPanel" class="result-panel"><h2>Your Screening Result</h2><div class="result-grid"><div class="result-item" id="iiefResult"></div><div class="result-item" id="pedtResult"></div></div><p class="section-sub">Suggested next step: consult a qualified doctor for clinical history, diabetes/metabolic screening, medicine review, cardiovascular risk assessment and hormone evaluation when indicated.</p><div class="actions"><button class="btn green" onclick="sendWhatsApp()">Send Again on WhatsApp</button></div><p id="whatsappStatus" class="privacy" style="display:none"></p></div></div></div></section><section><div class="container"><h2 class="section-title">Preferred Appointment Slot</h2><p class="section-sub">Clinic open 24 hours daily. Dr. Arun consultations: 7:00 AM–7:00 PM IST. This tool suggests appointment-request times, not live availability; the clinic must confirm.</p><div class="panel"><div class="grid-2"><div><label for="preferredDate">Preferred date</label><input id="preferredDate" type="date"></div><div><label for="preferredTime">Preferred time</label><input id="preferredTime" type="time" min="07:00" max="19:00" step="1800"></div></div><button class="btn" type="button" onclick="checkAppointment()">Check Requested Time</button><div id="appointmentMessage" class="summary"></div><div id="appointmentConfirm" class="summary"><h3>Appointment Request Summary</h3><p id="appointmentSummaryText"></p><button class="btn green" onclick="sendAppointmentWhatsApp()">Send Appointment on WhatsApp</button></div><p class="privacy">Clinic open 24 hours daily. Dr. Arun consultation hours: 7:00 AM–7:00 PM IST. For help, WhatsApp +91 99270 05959.</p></div></div></section></main>
-<footer class="footer">
+<footer class="footer"><div class="container footer-brand"><a href="index.html" aria-label="Advanced Institute of Hormonal and Sexual Health home"><img class="brand-logo" src="brand-logo.svg" width="609" height="142" alt="Advanced Institute of Hormonal and Sexual Health" loading="lazy"></a></div>
   <div class="container footer-grid">
     <p><strong>Medical disclaimer:</strong> This website provides health information and screening support only. It does not replace consultation, examination, investigations or individualized medical advice.</p>
     <p><strong>Clinic open 24 hours daily.</strong><br><strong>Dr. Arun consultation hours:</strong> 7:00 AM–7:00 PM IST<br>+91 99270 05959</p>

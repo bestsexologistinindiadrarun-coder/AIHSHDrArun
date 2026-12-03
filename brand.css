@@ -1,0 +1,53 @@
+/* Official AIHSH logo kit: shared branding for both site layouts. */
+:root {
+  --nav-h: 96px;
+  --nav-h-scrolled: 96px;
+}
+
+.topbar .nav-wrap,
+.topbar.scrolled .nav-wrap {
+  height: auto;
+  min-height: 96px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.topbar .brand {
+  width: 320px;
+  max-width: calc(100% - 58px);
+  min-width: 0;
+  flex: 0 1 320px;
+  gap: 0;
+}
+
+.brand-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 609 / 142;
+  object-fit: contain;
+}
+
+.footer-brand {
+  margin-bottom: 28px;
+}
+
+.footer-brand a {
+  display: block;
+  width: 320px;
+  max-width: 100%;
+}
+
+/* Leave space for the full wordmark and navigation on smaller laptops. */
+@media (max-width: 1150px) {
+  .topbar .whatsapp {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .topbar .nav-wrap,
+  .topbar.scrolled .nav-wrap {
+    gap: 10px;
+  }
+}
