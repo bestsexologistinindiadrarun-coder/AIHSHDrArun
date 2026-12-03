@@ -3,11 +3,13 @@ from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+import json
 import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 LANDINGS = {"sexologist-agra.html", "premature-ejaculation-agra.html", "erectile-dysfunction-agra.html", "contact.html", "male-fertility-agra.html"}
+ACCESS_PAGES = {"index.html", "about.html", "online-consultation.html", "appointment-request.html", "privacy.html", "blog-online-sexologist-consultation.html"}
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 errors = []
 
@@ -21,6 +23,7 @@ class Document(HTMLParser):
         self.urls = []
         self.scripts = []
         self.inline_script = None
+        self.inline_script_type = None
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -32,6 +35,7 @@ class Document(HTMLParser):
                 self.urls.append(attrs[field])
         if tag == "script" and "src" not in attrs:
             self.inline_script = ""
+            self.inline_script_type = attrs.get("type", "text/javascript")
         if tag not in VOID:
             self.stack.append(tag)
 
@@ -42,7 +46,7 @@ class Document(HTMLParser):
 
     def handle_endtag(self, tag):
         if tag == "script" and self.inline_script is not None:
-            self.scripts.append(self.inline_script)
+            self.scripts.append((self.inline_script_type, self.inline_script))
             self.inline_script = None
         if tag in VOID:
             return
@@ -68,7 +72,13 @@ for file in sorted(ROOT.glob("*.html")):
             errors.append(f"{file.name}: duplicate ID {element_id}")
     if sum(tag == "h1" for tag, _ in document.tags) != 1:
         errors.append(f"{file.name}: expected one h1")
-    for script in document.scripts:
+    for script_type, script in document.scripts:
+        if script_type == "application/ld+json":
+            try:
+                json.loads(script)
+            except ValueError as error:
+                errors.append(f"{file.name}: invalid structured data: {error}")
+            continue
         check = subprocess.run(["node", "--check"], input=script, text=True, capture_output=True)
         if check.returncode:
             errors.append(f"{file.name}: invalid inline JavaScript: {check.stderr}")
@@ -84,11 +94,11 @@ for name, document in documents.items():
             errors.append(f"{name}: missing local target {url}")
         if parsed.fragment and target_name in documents and parsed.fragment not in documents[target_name].ids:
             errors.append(f"{name}: missing fragment {url}")
-    script_version = "20261110-1" if name in LANDINGS or name in {"index.html", "treatments.html"} else "20261018-directions-3"
+    script_version = "20261110-1" if name in LANDINGS or name in ACCESS_PAGES or name == "treatments.html" else "20261018-directions-3"
     if "main.js?v=" + script_version not in document.urls:
         errors.append(f"{name}: outdated shared script version")
     style_version = "20261110-1" if name in {"index.html", "treatments.html"} else "20261018-contact-2"
-    if ("consultation.css?v=20261110-1" if name in LANDINGS else "styles.css?v=" + style_version) not in document.urls:
+    if ("consultation.css?v=20261110-1" if name in LANDINGS or name in ACCESS_PAGES else "styles.css?v=" + style_version) not in document.urls:
         errors.append(f"{name}: outdated shared stylesheet version")
     if name in LANDINGS:
         if "tel:+919927005959" not in document.urls:
