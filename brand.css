@@ -63,11 +63,11 @@
 
 /* AIHSH shared theme */
 html:root,body.access-page {
- --paper:#f5efe9;--slate:#112c3b;--burnt:#923e58;--peach:#f4bdc9;
+ --paper:#f5efe9;--slate:#112c3b;--burnt:#215c7c;--peach:#bde6ff;
  --navy:#112c3b;--navy-mid:#17384a;--ink:#112c3b;--ink-mid:#17384a;
- --green:#923e58;--green-dark:#732b45;--green-mid:#b64d70;--orange:#923e58;
+ --green:#215c7c;--green-dark:#174361;--green-mid:#277099;--orange:#215c7c;
  --line:#e2dcd8;--line-strong:#c9c2be;--muted:#455967;--soft:#eee7e1;
- --cream:#f9e9e9;--green-pale:#f9e9e9;--navy-pale:#e7edf0;--warm:#f5efe9;--surface:#eee7e1;
+ --cream:#eaf6ff;--green-pale:#eaf6ff;--navy-pale:#e7edf0;--warm:#f5efe9;--surface:#eee7e1;
  --font-sans:Inter,"Helvetica Neue",Arial,sans-serif;--font-serif:Georgia,"Times New Roman",serif;
 }
 html body{background:var(--paper);font-family:var(--font-sans);color:var(--ink)}
@@ -77,28 +77,28 @@ body .topbar .brand{flex:0 1 236px;width:236px}
 body .topbar .main-nav a{font-size:14px;font-weight:550;padding-inline:8px}
 body .topbar .whatsapp,body .btn,body .clinic-contact-bar a{border-radius:100px}
 body .topbar .whatsapp,body .btn.primary,body .btn-primary,body .clinic-contact-bar a:nth-child(2){background:var(--burnt);color:white;border-color:var(--burnt)}
-body .btn.primary:hover,body .topbar .whatsapp:hover,body .btn-primary:hover{background:#732b45}
+body .btn.primary:hover,body .topbar .whatsapp:hover,body .btn-primary:hover{background:#174361}
 body .btn.secondary{background:var(--paper);border-color:#b5c2ca;color:var(--slate)}
-body .btn.secondary:hover{background:#f6dfe6}
-body .eyebrow,body.access-page .eyebrow{font-size:12px;letter-spacing:.11em;color:#913958}
+body .btn.secondary:hover{background:#dbf0ff}
+body .eyebrow,body.access-page .eyebrow{font-size:12px;letter-spacing:.11em;color:#205979}
 body main h1:not(:lang(hi)){font-family:var(--font-serif);font-weight:400;letter-spacing:-.035em}
 body :lang(hi):is(h1,h2,h3,.eyebrow){letter-spacing:normal;line-height:1.45}
-body .access-hero.compact-hero,body .consultation-hero,body .request-intro,body .online-alternative,body .reader .lead,body .route-clinic{background:#f9e9e9;border-color:#e4cbd0}
+body .access-hero.compact-hero,body .consultation-hero,body .request-intro,body .online-alternative,body .reader .lead,body .route-clinic{background:#eaf6ff;border-color:#bedcec}
 body .reader .lead{border-left-color:var(--burnt);border-radius:0 12px 12px 0}
-body .reader a{color:#913958}
+body .reader a{color:#205979}
 body .route-grid,body .visit-card,body .concern,body .blog-card,body .request-aside{border-radius:12px;border-color:var(--line)}
 body .route-grid,body .visit-card{background:white}
 body .international-band,body footer.footer{background:var(--slate);color:#f5efe9}
 body .international-band .eyebrow,body footer.footer :is(h2,h3,strong){color:var(--peach)}
 body footer.footer :is(p,a,.note,span){color:#f5efe9}
 body footer.footer .brand-logo{background:var(--paper);border-radius:8px;padding:10px}
-body .contact-cta{background:#f7e5e6;border-color:var(--line)}
+body .contact-cta{background:#e1f3ff;border-color:var(--line)}
 
-html:root{--brand-orange:#d48b9b;--brand-slate:#17384a}
+html:root{--brand-orange:#89cff0;--brand-slate:#17384a}
 body .topbar{border-top:3px solid var(--brand-orange)}
-body .topbar .main-nav a:hover,body .topbar .main-nav a[aria-current=page]{color:#923c58;text-decoration-color:var(--brand-orange)}
+body .topbar .main-nav a:hover,body .topbar .main-nav a[aria-current=page]{color:#215c7c;text-decoration-color:var(--brand-orange)}
 body .topbar .whatsapp,body .btn.primary,body .btn-primary,body .clinic-contact-bar a:nth-child(2){background:linear-gradient(115deg,#193e51,#112c3b)}
-body .access-hero.compact-hero,body .consultation-hero,body .request-intro,body .contact-cta,body .online-alternative{background:linear-gradient(115deg,#f6e3e3,#fbf6f0 49%,#ece5df)}
+body .access-hero.compact-hero,body .consultation-hero,body .request-intro,body .contact-cta,body .online-alternative{background:linear-gradient(115deg,#e0f2ff,#fbf6f0 49%,#ece5df)}
 body footer.footer,body .international-band{background:linear-gradient(115deg,#17384a,#0c2231 80%);border-top:4px solid var(--brand-orange)}
 body .reader .lead{border-left-color:var(--brand-orange)}
 body main :is(h2,.section-title):not(:lang(hi)){font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.025em}
@@ -106,7 +106,7 @@ body .home-details{display:grid;grid-template-columns:1.3fr 1fr;gap:36px;padding
 .home-details .intro,.home-details .hindi{margin:10px 0 0;font-size:17px}
 .home-details aside{border-left:3px solid var(--brand-orange);padding-left:24px}
 .home-details aside p{margin:6px 0}
-.home-details .text-link{margin:6px 0;color:#923e58}
+.home-details .text-link{margin:6px 0;color:#215c7c}
 @media(max-width:1100px){body .topbar .main-nav a{font-size:13px;padding-inline:5px}}
 @media(max-width:800px){
  body .topbar .nav-wrap,body .topbar.scrolled .nav-wrap{min-height:64px;gap:8px;padding:9px 16px}
@@ -120,13 +120,13 @@ body:has(.home-banner) .topbar{width:min(94%,1280px);margin:auto;top:8px;border:
 body .home-banner{background:linear-gradient(#112c3b,#253f4e 36%,#697b82 65%,#f5efe9 100%);color:white;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:30px max(6%,calc((100% - 1200px)/2)) 0}
 body .home-banner .hero-copy{grid-area:1/1;padding:16px 0 86px;z-index:1}
 body .home-banner h1{font:normal 400 clamp(44px,5.1vw,80px)/1.05 Georgia,serif;color:#fffaf5;letter-spacing:-.045em;margin:0}
-body .home-banner h1 em{display:block;font-weight:400;color:#f6bdcc}
+body .home-banner h1 em{display:block;font-weight:400;color:#bde6ff}
 body .home-banner .byline{color:#fff;letter-spacing:.14em;text-transform:uppercase;font:600 13px/1.5 Arial,sans-serif;margin:0 0 16px}
 body .home-banner .intro{color:#fff;max-width:470px;font-size:17px;line-height:1.55;margin-top:20px}
 body .home-banner .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-body .home-banner .primary,body .topbar .whatsapp{background:#df94a6;color:#112534;border:0;box-shadow:0 6px 20px #d48b9b36}
+body .home-banner .primary,body .topbar .whatsapp{background:#a3dcff;color:#112534;border:0;box-shadow:0 6px 20px #89cff036}
 body .home-banner .secondary{background:#112c3b;color:white;border:1px solid #fff9}
-body .home-banner .btn:hover,body .topbar .whatsapp:hover{background:#f6bdcc;color:#102b39}
+body .home-banner .btn:hover,body .topbar .whatsapp:hover{background:#bde6ff;color:#102b39}
 body .home-banner figure{grid-area:1/2;align-self:end;position:relative;margin:0 auto;width:min(100%,580px)}
 body .home-banner img{width:100%;height:auto;display:block;mask-image:linear-gradient(#000 53%,transparent 99%)}
 body .home-banner figcaption{position:absolute;bottom:5%;right:2%;font-size:11px;color:#233b47}
@@ -136,7 +136,7 @@ body .route-grid{background:transparent;border:0;gap:22px}
 body .route-grid .route-card{border:0}
 body .soft-band:has(.concern-grid){background:#112c3b}
 body .soft-band:has(.concern-grid) .section-heading :is(h2,p){color:#fffaf5}
-body .soft-band:has(.concern-grid) .section-heading .eyebrow{color:#f4bdc9}
+body .soft-band:has(.concern-grid) .section-heading .eyebrow{color:#bde6ff}
 body .home-details .hindi{font-size:19px}
 @media(max-width:800px){
  body .home-banner{display:flex;flex-direction:column;align-items:stretch;padding:0;background:linear-gradient(#112c3b,#304a58 41%,#829096 64%,#f5efe9 99%)}
