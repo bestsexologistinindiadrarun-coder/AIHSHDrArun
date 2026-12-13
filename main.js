@@ -248,11 +248,12 @@
 
 })();
 
-/* Google Ads: clinic WhatsApp contact clicks, without patient form data. */
+/* Google Ads: clinic phone and WhatsApp clicks, without patient form data. */
 (function () {
   'use strict';
 
   var TAG_ID = 'AW-622603961';
+  var PHONE_EVENT = 'AW-622603961/YCQlCJCAqcsdELnd8KgC';
   var CONTACT_EVENT = 'AW-622603961/WpCCCMrn0IsdELnd8KgC';
   var host = window.location.hostname.toLowerCase();
   if (host !== 'drarunkumar.in' && host !== 'www.drarunkumar.in') return;
@@ -301,15 +302,15 @@
   // Takes no form fields, questionnaire answers, or WhatsApp message text.
   // This is a contact attempt, NOT a delivered message or confirmed appointment.
   function recordContactInteraction(method) {
-    // Neutral data-layer hooks only. Phone/directions have no Ads conversion ID.
+    // Directions remain a local data-layer event only.
     window.dataLayer.push({ event: 'arun_clinic_contact', contact_method: method });
   }
 
-  window.trackArunWhatsAppContact = function () {
+  function sendContact(method, label) {
     try {
-      recordContactInteraction('whatsapp');
+      recordContactInteraction(method);
       window.gtag('event', 'conversion', {
-        send_to: CONTACT_EVENT,
+        send_to: label,
         value: 0,
         currency: 'INR',
         allow_ad_personalization_signals: false,
@@ -320,6 +321,10 @@
     } catch (_) {
       // A blocked or failed measurement tag must never prevent contacting the clinic.
     }
+  }
+
+  window.trackArunWhatsAppContact = function () {
+    sendContact('whatsapp', CONTACT_EVENT);
   };
 
   document.addEventListener('click', function (event) {
@@ -338,7 +343,7 @@
       window.trackArunWhatsAppContact();
     } else if (destination.protocol === 'tel:' &&
                destination.pathname.replace(/[\s()-]/g, '') === '+919927005959') {
-      recordContactInteraction('phone');
+      sendContact('phone', PHONE_EVENT);
     } else if (destination.protocol === 'https:' &&
                destination.hostname === 'maps.app.goo.gl' &&
                destination.pathname === '/KXKvnoKUAVTJcy5v9') {
