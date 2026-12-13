@@ -1,6 +1,12 @@
 # Dr. Arun Kumar website
 
-Static HTML, CSS and JavaScript for `https://www.drarunkumar.in/`, published by the existing GitHub Pages workflow from `main`. No framework build is required.
+Static HTML, CSS and JavaScript for [Dr. Arun Kumar’s AIHSH website](https://www.drarunkumar.in/), published by the existing GitHub Pages workflow from `main`. No framework build is required.
+
+## Patient resources
+
+- [Online consultations across India](https://www.drarunkumar.in/online-consultation.html)
+- [ऑनलाइन परामर्श की जानकारी हिंदी में](https://www.drarunkumar.in/online-consultation-hindi.html)
+- [Sexual health and fertility guides in English and Hindi](https://www.drarunkumar.in/blog.html#bilingual)
 
 ## Consultation pages, 10 November 2026
 
