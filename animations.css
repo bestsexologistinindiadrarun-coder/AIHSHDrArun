@@ -83,3 +83,24 @@
   .animation-card-copy { padding:23px; }
 }
 @media(prefers-reduced-motion:reduce) { .animation-shell * { scroll-behavior:auto!important; } }
+
+.watch-guide{padding:14px 16px;margin:0 0 12px;background:#112c3b;color:#fff;border-radius:15px;text-align:left}
+.watch-guide>div{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.watch-guide strong{color:#f6bdcc;text-transform:uppercase;font:700 12px/1.3 Arial,sans-serif;letter-spacing:.08em}
+.watch-guide .watch-replay{color:#fff;border:1px solid #ffffff80;border-radius:24px;background:transparent;font:600 14px/1.4 Arial,sans-serif;padding:8px 12px;cursor:pointer}
+body .watch-guide p,#arun-response-education .watch-guide p{color:white;font:500 17px/1.4 Arial,sans-serif;margin:10px 0;min-height:4.2em}
+.watch-meter i{height:4px;background:#48606d;flex:1;border-radius:4px}
+.watch-meter .filled{background:#eda7ba}
+@media(max-width:760px){body .fg-chapters,#arun-response-education .ap-chapters{display:flex;flex-wrap:nowrap;overflow:auto;gap:8px;padding:8px 6px 14px;scroll-snap-type:x proximity}
+body .fg-chapters button,#arun-response-education .ap-chapter{flex:none;scroll-snap-align:start;font-size:14px;min-height:44px}
+body .fg-visual,#arun-response-education .ap-visual{padding:8px}
+}
+
+@media(prefers-reduced-motion:no-preference){
+ .animation-card-visual .stream{animation:travel 2.2s linear infinite}
+ .animation-card-visual .swim{animation:swim 2.8s ease-in-out infinite alternate}
+ @keyframes travel{to{stroke-dashoffset:-112}}
+ @keyframes swim{from{transform:translate(-5px,-5px) rotate(-6deg)}to{transform:translate(28px,6px) rotate(6deg)}}
+}
+.animation-card-visual{background:linear-gradient(140deg,#fff6ee,#f5e3e7)}
+.animation-shell .animation-eyebrow,.animation-shell .fg-kicker{color:#84314f}

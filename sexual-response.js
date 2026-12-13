@@ -89,29 +89,24 @@
         s+=flow([[b-80,264],[a+42,264]],t,C.green)+ellipse(a,264,42,15,C.lg,C.green,1.3)+lines(a,310,['Smooth muscle','relaxes'],13,C.green);
         s+=tx(w/2,383,'cGMP is a messenger. PKG is a protein kinase.',12,C.muted);
       }return s;}
-    function tissueScene(w,h,t,recovery=false){const narrow=w<500,cx=w/2,cy=narrow?239:205;const phase=Math.min(1,t/7),gain=recovery?1-phase:phase;let s='';
-      const spread=narrow?58:81,r=narrow?36+12*gain:47+18*gain,outerX=narrow?130:188,outerY=narrow?94:118;
-      s+=ellipse(cx,cy,outerX,outerY,C.bg,C.line,2);
-      for(const sign of [-1,1]){const x=cx+sign*spread;s+=circle(x,cy,r,C.lr,C.blood,1.5);for(let j=0;j<7;j++){const ang=j*Math.PI*2/7,rr=r*.56;const xx=x+Math.cos(ang)*rr,yy=cy+Math.sin(ang)*rr;s+=circle(xx,yy,6+gain*6,C.blood,'none',1,.15+.28*gain);}s+=circle(x,cy,7+gain*8,C.blood,'none',1,.2+.3*gain);}
-      s+=circle(cx,cy+(narrow?60:80),12,C.lb,C.blue,1.2);
-      const left=narrow?21:25,right=w-left;const speedIn=recovery?.08:.25,speedOut=recovery?.22:.055;
-      if(narrow){
-        s+=tx(cx,34,recovery?'Contraction returns':'Arterial and tissue relaxation',14);
-        s+=flow([[left,82],[cx-spread,82],[cx-spread,cy-r-10]],t,C.blood,recovery?2:5,speedIn,3+gain*2);
-        s+=tx(cx,117,recovery?'Inflow decreases':'Blood enters the sinusoids',12,C.blood);
-        s+=flow([[cx+spread,cy+r+10],[cx+spread,390],[right,390]],t,C.blue,recovery?5:2,speedOut,Math.max(1.2,4-gain*2));
-        s+=tx(cx,360,'Corpora cavernosa',13)+tx(cx,423,recovery?'Venous drainage increases':'Draining veins are compressed',12,C.blue);
-        s+=tx(cx,455,'Outer envelope: tunica albuginea',11,C.muted);
-        s+=tx(cx,489,recovery?'PDE5: cGMP → GMP':'Blood retention supports rigidity',13,C.orange);
-      }else{
-        s+=flow([[left,cy-40],[cx-outerX-12,cy-40],[cx-spread,cy-40]],t,C.blood,recovery?2:5,speedIn,3+gain*2);
-        s+=flow([[cx+spread,cy+38],[cx+outerX+12,cy+38],[right,cy+38]],t,C.blue,recovery?5:2,speedOut,Math.max(1.2,4-gain*2));
-        s+=tx(cx,43,recovery?'Smooth muscle contracts':'Smooth muscle relaxes',16)+tx(cx,70,recovery?'Cavernous blood volume decreases':'Cavernous blood spaces expand',13,C.muted);
-        s+=lines(22,cy-78,[recovery?'Less blood':'Blood','inflow'],12,C.blood,'start')+lines(w-22,cy+90,[recovery?'Drainage':'Reduced','outflow'],12,C.blue,'end');
-        s+=tx(cx,cy+outerY+31,'Corpora cavernosa within the tunica albuginea',13,C.muted);
-        s+=tx(cx,391,recovery?'Less NO + PDE5 activity + sympathetic contraction':'Expansion compresses the draining veins',13,C.ink);
-      }return s;}
-    function pdeScene(w,h,t,drug){const narrow=w<500,cx=w/2,cy=narrow?240:191;const inhibited=drug!=='none',col=inhibited?C.orange:C.blue;let s='';
+    function tissueScene(w,h,t,recovery=false){
+ const g=recovery?1-Math.min(t/12,1):Math.min(t/12,1),cx=w/2,cy=h*.49,r=Math.min(w*.173,71)*(0.70+.30*g),dx=Math.min(w*.205,85);
+ let s='<defs><radialGradient id="tissueGlow"><stop stop-color="#fff0ec"/><stop offset="1" stop-color="#e6a5a6"/></radialGradient></defs>';
+ s+=tx(cx,25,recovery?'Less blood enters':'Blood enters through arteries',14,C.blood);
+ s+=ellipse(cx,cy,dx*2.18,dx*1.57,'#fff5ed','#b9958e',2);
+ for(const dir of [-1,1]){
+ const x=cx+dir*dx;
+ s+=circle(x,cy,r,'url(#tissueGlow)','#aa4758',2);
+ for(let k=0;k<8;k++){const a=k*Math.PI/4;s+=circle(x+r*.66*Math.cos(a),cy+r*.66*Math.sin(a),r*(.11+g*.118),'#bc4157','#fff',1,.55+g*.38)}
+ s+=circle(x,cy,r*(.16+.17*g),'#b52f48');
+ s+=flow([[x,49],[x,cy-r],[x,cy]],t,C.blood,2+Math.round(g*5),.06+.2*g,2+g*4);
+ s+=flow([[x,cy+r],[x,cy+dx*1.75],[cx+dir*dx*.4,h-68]],t,C.blue,1+Math.round((1-g)*4),.05+.15*(1-g),5-3*g);
+ }
+ s+=tx(cx,h-44,recovery?'More blood drains through veins':'Less blood leaves through veins',14,C.blue);
+ s+=tx(cx,h-17,recovery?'Tissue softens':'Erectile tissue expands',14,C.ink);
+ return s;
+}
+function pdeScene(w,h,t,drug){const narrow=w<500,cx=w/2,cy=narrow?240:191;const inhibited=drug!=='none',col=inhibited?C.orange:C.blue;let s='';
       s+=tx(cx,35,inhibited?(drug==='sildenafil'?'Sildenafil':'Tadalafil')+' inhibits PDE5':'PDE5 breaks down cGMP',16);
       s+=tx(cx,60,narrow?(inhibited?'cGMP breakdown slows':'cGMP is hydrolysed to GMP'):(inhibited?'Breakdown is slowed; the existing signal persists':'cGMP is hydrolysed to GMP'),12,C.muted);
       s+=path(`M${cx-51} ${cy-43} C${cx-78} ${cy-12} ${cx-66} ${cy+45} ${cx-25} ${cy+52} C${cx+5} ${cy+75} ${cx+63} ${cy+43} ${cx+58} ${cy+11} L${cx+20} ${cy+10} L${cx+20} ${cy-15} L${cx+57} ${cy-15} C${cx+63} ${cy-49} ${cx+12} ${cy-63} ${cx-9} ${cy-49} Z`,col,1.7,C.bg);
@@ -162,11 +157,26 @@
       }return s;}
     const media=window.matchMedia('(prefers-reduced-motion: reduce)');let stage=0,elapsed=0,paused=media.matches,ended=false,raf=0,last=0,lastDraw=0,visible=true,width=660,drug='none',manualDrug=false;
     function sceneMarkup(w,idx,t,chosen='none'){const h=w<500?552:426;let art='';switch(idx){case 0:art=hormoneScene(w,h,t);break;case 1:art=stimulationScene(w,h,t);break;case 2:art=signalScene(w,h,t);break;case 3:art=tissueScene(w,h,t);break;case 4:art=pdeScene(w,h,t,chosen);break;case 5:art=tractScene(w,h,t);break;case 6:art=tractScene(w,h,t,true);break;case 7:art=tissueScene(w,h,t,true);break;}return {h,art};}
-    function draw(){const out=sceneMarkup(width,stage,elapsed/1000,drug);svg.setAttribute('viewBox',`0 0 ${width} ${out.h}`);svg.innerHTML=out.art;$('.ap-progress-fill').style.width=((stage+Math.min(elapsed/12000,1))/8*100)+'%';}
+    const cues=[["The brain sends a message.","The pituitary releases hormones.","These signals support the testes."],["A thought or touch can start arousal.","Nerves carry the signal.","The signal reaches erectile tissue."],["Nerves release nitric oxide.","A messenger called cGMP increases.","Smooth muscle relaxes so blood can enter."],["Follow the red dots entering the tissue.","The two chambers fill and expand.","Less blood leaves, helping maintain firmness."],["PDE5 breaks down the relaxing signal.","Compare the signal with PDE5 blocked.","These medicines still need sexual stimulation."],["Sperm move through the ducts.","Glands add fluid to form semen.","Semen collects in the urethra."],["Pelvic muscles contract in pulses.","The pulses push semen out.","Orgasm and ejaculation can occur separately."],["The relaxing signal fades.","Less blood enters and more drains away.","The tissue returns toward its resting size."]];
+  const watch=root.querySelector('.watch-guide');
+  let lastCue='';
+  function cue(index,time){
+    if(!watch)return;
+    const part=Math.min(2,Math.floor(time/6)),key=index+'-'+part;
+    if(key===lastCue)return;
+    lastCue=key;watch.hidden=false;
+    const tab=root.querySelector('[data-stage="'+index+'"],[data-chapter="'+index+'"]');
+    if(tab && part===0){const row=tab.parentElement;if(row.scrollWidth>row.clientWidth)row.scrollLeft+=tab.getBoundingClientRect().left-row.getBoundingClientRect().left-10;}
+    watch.querySelector('p').textContent=cues[index][part];
+    watch.querySelector('strong').textContent='Watch • '+(part+1)+' / 3';
+    watch.querySelectorAll('i').forEach((bar,j)=>bar.classList.toggle('filled',j<=part));
+  }
+  if(watch)watch.querySelector('button').addEventListener('click',()=>{paused=false;selectStage(stage);run();});
+  function draw(){cue(stage,elapsed/1000);const out=sceneMarkup(width,stage,elapsed/1000,drug);svg.setAttribute('viewBox',`0 0 ${width} ${out.h}`);svg.innerHTML=out.art;$('.ap-progress-fill').style.width=((stage+Math.min(elapsed/18000,1))/8*100)+'%';}
     function syncDrug(){drugButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.drug===drug)));}
     function controls(){ $('.ap-play').textContent=ended?'Replay animation':paused?'Play animation':'Pause animation';$('.ap-play').setAttribute('aria-pressed',String(!paused&&!ended));$('.ap-prev').disabled=stage===0;$('.ap-next').disabled=stage===7; }
     function selectStage(next){stage=next;elapsed=0;ended=false;manualDrug=false;drug='none';syncDrug();const s=stages[stage];$('.ap-scene-area').textContent=s.area;$('.ap-stage-label').textContent=s.label;$('.ap-heading').textContent=s.title;$('.ap-copy').textContent=s.copy;$('.ap-takeaway').textContent=s.note;$('.ap-players').textContent=s.players;svg.setAttribute('aria-label',s.a11y);buttons.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.stage)===stage)));$('.ap-drug').hidden=stage!==4;$('.ap-position').textContent=`Chapter ${stage+1} of 8 · Illustrative timing`;controls();draw();}
-    function tick(now){raf=0;if(paused||!visible||document.hidden){last=0;return;}const dt=last?Math.min(now-last,80):0;last=now;elapsed+=dt;if(stage===4&&!manualDrug){const next=elapsed<4000?'none':elapsed<8000?'sildenafil':'tadalafil';if(next!==drug){drug=next;syncDrug();}}if(elapsed>=12000){if(stage<7)selectStage(stage+1);else{elapsed=12000;ended=true;paused=true;controls();draw();return;}}if(now-lastDraw>=33){draw();lastDraw=now;}raf=requestAnimationFrame(tick);}
+    function tick(now){raf=0;if(paused||!visible||document.hidden){last=0;return;}const dt=last?Math.min(now-last,80):0;last=now;elapsed+=dt;if(stage===4&&!manualDrug){const next=elapsed<6000?'none':elapsed<12000?'sildenafil':'tadalafil';if(next!==drug){drug=next;syncDrug();}}if(elapsed>=18000){if(stage<7)selectStage(stage+1);else{elapsed=18000;ended=true;paused=true;controls();draw();return;}}if(now-lastDraw>=33){draw();lastDraw=now;}raf=requestAnimationFrame(tick);}
     function run(){if(!paused&&!visible)return;if(!paused&&!document.hidden&&!raf){last=0;raf=requestAnimationFrame(tick);}}
     function stop(){if(raf)cancelAnimationFrame(raf);raf=0;last=0;}
     buttons.forEach(b=>b.addEventListener('click',()=>{selectStage(Number(b.dataset.stage));run();}));

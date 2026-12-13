@@ -80,42 +80,30 @@ const FertilityGuide = (() => {
     if(kind!=='necro')s+=caption(w,h-14,'Same illustrated field size · no measured values');
     return {s,h};
   }
-  function journey(w,t,blocked=false) {
-    const mobile=w<540,h=mobile?490:360;
-    let s='';
-    const points=mobile?[[w/2,92],[w/2,235],[w/2,383]]:[[w*.16,174],[w*.5,174],[w*.84,174]];
-    const [a,b,c]=points;
-    for(let i=0;i<2;i++){
-      const p=points[i],q=points[i+1];s+=line(p[0],p[1],q[0],q[1],C.line,18)+line(p[0],p[1],q[0],q[1],'#e5f0f2',12);
-      for(let j=0;j<4;j++){
-        const f=((t*.17+j*.24)%1);if(blocked&&i===1&&f>.43)continue;
-        s+=sperm(p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f,t+j,mobile?90:0,.55);
-      }
-    }
-    s+=circle(a[0],a[1],43,'#fff',C.teal,2);
-    for(let j=0;j<4;j++)s+=sperm(a[0]-12+(j%2)*24,a[1]-14+Math.floor(j/2)*25,t+j,-20+j*30,.48);
-    s+=circle(b[0],b[1],35,'#fff',C.line,2);
-    s+=`<path d="M${b[0]-20} ${b[1]-15}q40 -20 35 8t-35 10q-5 20 33 15" fill="none" stroke="${C.teal}" stroke-width="4"/>`;
-    s+=circle(c[0],c[1],43,'#fff',C.line,2);
-    if(!blocked)for(let j=0;j<3;j++)s+=sperm(c[0]+4,c[1]-18+j*18,t+j,0,.5);
-    else s+=txt(c[0],c[1]+5,'0 seen',15,C.navy);
-    if(blocked){
-      const x=(b[0]+c[0])/2,y=(b[1]+c[1])/2;
-      s+=circle(x,y,17,'#fff',C.orange,3)+line(x-8,y-8,x+8,y+8,C.orange,3)+line(x-8,y+8,x+8,y-8,C.orange,3);
-      s+=txt(mobile?x-30:x,mobile?y+5:y-28,'Blocked',14,C.orange,mobile?'end':'middle',650);
-    }
-    if(mobile){
-      s+=txt(a[0],a[1]-58,'Testis: sperm production',16,C.navy,'middle',650);
-      s+=txt(b[0],b[1]-49,'Epididymis / duct',16,C.navy,'middle',650);
-      s+=txt(c[0],c[1]+68,blocked?'No sperm in ejaculate':'Sperm enter the semen',16,C.navy,'middle',650);
-    }else{
-      s+=txt(a[0],95,'Testis',17,C.navy,'middle',650)+txt(a[0],248,'Production',14,C.muted);
-      s+=txt(b[0],95,'Epididymis / duct',17,C.navy,'middle',650)+txt(b[0],248,'Maturation & transport',14,C.muted);
-      s+=txt(c[0],95,'Ejaculate',17,C.navy,'middle',650)+txt(c[0],248,blocked?'No sperm seen':'Sperm + gland fluid',14,C.muted);
-    }
-    return {s:s+caption(w,h-10,'Simplified pathway · not anatomical scale'),h};
-  }
-  function tissue(w,t,pattern) {
+  function journey(w,t,blocked=false){
+ const h=438,x=w/2,phase=Math.min(2,Math.floor(t/6));
+ let s='<defs><radialGradient id="cellGlow"><stop stop-color="#fff9ef"/><stop offset="1" stop-color="#f4c2bb"/></radialGradient></defs>';
+ const route='M-39 98 Q74 65 49 156 T6 222 L6 335';
+ s+='<g transform="translate('+x+' 0)">';
+ for(let i=0;i<3;i++)s+=circle(0,[84,212,352][i],56,i===phase?'#d9ecef':'#edf4f7');
+ s+='<path d="'+route+'" stroke="#a1bec6" stroke-width="23" fill="none"/><path d="'+route+'" stroke="white" stroke-width="17" fill="none"/>';
+ s+='<ellipse cx="-10" cy="90" rx="40" ry="48" fill="url(#cellGlow)" stroke="#a14b60" stroke-width="2"/>';
+ for(let k=0;k<5;k++)s+='<path d="M-29 '+(64+k*12)+' q10 -12 19 0 t23 0" fill="none" stroke="#b65e73" stroke-width="4" stroke-linecap="round"/>';
+ s+='<path d="M20 43 Q60 40 40 83 T44 143" fill="none" stroke="#226e79" stroke-width="10" stroke-linecap="round"/>';
+ s+=txt(0,22,'1  •  Testis',16,C.navy,'middle',700);
+ s+=txt(-22,183,'2  •  Sperm duct',15,C.navy,'middle',700);
+ s+='<path d="M-50 313 H50 L40 391 Q0 400 -40 391 Z" fill="#fff" stroke="#658692" stroke-width="2"/><path d="M-44 344 Q-20 337 0 344 T44 344 L39 389 Q0 398 -39 389Z" fill="#d2eaf0"/>';
+ for(let k=0;k<5;k++){
+ const u=(t*.155+k/5)%1;
+ const y=134+u*(blocked?106:211),xx=y<210?6+40*Math.pow((210-y)/76,2):6;
+ s+=sperm(xx,y,t+k,90+(y<210?25:0),.55);
+ if(!blocked)s+=sperm(-18+k%3*20+5*Math.sin(t+k),356+Math.floor(k/3)*20,t+k,k*63,.48);
+ }
+ if(blocked)s+=circle(6,259,16,'#fff','#a0384a',3)+line(-1,252,13,266,'#a0384a',4)+line(13,252,-1,266,'#a0384a',4)+txt(31,264,'Blocked',14,'#953049','start',700)+txt(0,372,'0 seen',15,C.navy);
+ s+=txt(0,424,blocked?'3  •  No sperm in semen':'3  •  Sperm in semen',16,C.navy,'middle',700)+'</g>';
+ return {s,h};
+}
+function tissue(w,t,pattern) {
     const cx=w/2,cy=180,r=Math.min(w*.30,113),p=patterns[pattern]||patterns.reduced;
     let s=txt(cx,35,'Inside a seminiferous tubule',17,C.navy,'middle',650);
     s+=circle(cx,cy,r+10,'#eff5f7',C.line,2)+circle(cx,cy,r,'#fff',C.teal,2)+circle(cx,cy,r*.43,'#e9f4f3');
@@ -179,7 +167,7 @@ const FertilityGuide = (() => {
     else d=comparison(w,t,id);
     return `<svg viewBox="0 0 ${w} ${d.h}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="font-family:inherit;display:block;width:100%;height:auto">${d.s}</svg>`;
   }
-  const duration=14;
+  const duration=18;
   function advance(state,dt){
     if(!state.playing)return {...state};
     let next={...state,time:state.time+Math.max(0,Math.min(dt,.15))};
@@ -199,7 +187,22 @@ if(typeof document!=='undefined')(() => {
   const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
   let state={stage:0,time:0,playing:!motion.matches,ended:false},pattern='reduced',visible=true,last=0,drawn=-1,width=600;
   const stageButtons=all('[data-chapter]'),patternButtons=all('[data-pattern]'),scene=$('.fg-scene');
-  function draw(){scene.innerHTML=FertilityGuide.renderScene(state.stage,state.time,width,pattern);$('.fg-progress-fill').style.width=(state.time/FertilityGuide.duration*100)+'%';}
+  const cues=[["Sperm are made in the testis.","They mature in a coiled tube.","They travel through a duct and mix with fluid."],["The testis still makes sperm.","Watch where the moving sperm stop.","A blockage can keep sperm out of semen."],["Look inside a sperm-producing tube.","Compare the different stages of development.","Production can slow or stop before sperm mature."],["The brain signals the pituitary gland.","Hormones carry instructions to the testes.","Weak signals can reduce sperm production."],["Compare equal-sized views.","Look at the number of sperm in each.","Fewer sperm in the same volume means lower concentration."],["Follow a single moving sperm.","Does it travel forward or stay in place?","Movement on the spot is different from forward progress."],["Look at the head first.","Then compare the middle section and tail.","Shape alone cannot predict pregnancy."],["Count how many sperm are visible.","Compare movement and shape too.","All three measurements can change together."],["The first view appears empty.","The lab concentrates the sample.","A closer search may reveal rare sperm."],["Some sperm do not move.","A separate test checks whether they are alive.","A motionless sperm can still be alive."]];
+  const watch=root.querySelector('.watch-guide');
+  let lastCue='';
+  function cue(index,time){
+    if(!watch)return;
+    const part=Math.min(2,Math.floor(time/6)),key=index+'-'+part;
+    if(key===lastCue)return;
+    lastCue=key;watch.hidden=false;
+    const tab=root.querySelector('[data-stage="'+index+'"],[data-chapter="'+index+'"]');
+    if(tab && part===0){const row=tab.parentElement;if(row.scrollWidth>row.clientWidth)row.scrollLeft+=tab.getBoundingClientRect().left-row.getBoundingClientRect().left-10;}
+    watch.querySelector('p').textContent=cues[index][part];
+    watch.querySelector('strong').textContent='Watch • '+(part+1)+' / 3';
+    watch.querySelectorAll('i').forEach((bar,j)=>bar.classList.toggle('filled',j<=part));
+  }
+  if(watch)watch.querySelector('button').addEventListener('click',()=>{state.playing=true;select(state.stage);});
+  function draw(){cue(state.stage,state.time);scene.innerHTML=FertilityGuide.renderScene(state.stage,state.time,width,pattern);$('.fg-progress-fill').style.width=(state.time/FertilityGuide.duration*100)+'%';}
   function update(){
     const c=FertilityGuide.chapters[state.stage];
     $('.fg-kicker').textContent=c.kicker;$('.fg-heading').textContent=c.title;$('.fg-copy').textContent=c.text;$('.fg-takeaway').textContent=c.takeaway;$('.fg-metric').textContent=c.metric;

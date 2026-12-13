@@ -21,7 +21,7 @@
   }
   function modeFromQuery(query) {
     const value = new URLSearchParams(query).get('visit');
-    return Object.hasOwn(MODES,value) ? value : 'clinic';
+    return Object.prototype.hasOwnProperty.call(MODES,value) ? value : 'clinic';
   }
   function validateRequest(raw, today = indiaToday()) {
     const value = {
@@ -29,10 +29,10 @@
       country:clean(raw.country), timezone:clean(raw.timezone), date:clean(raw.date),
       time:clean(raw.time || 'flexible'), consent:raw.consent === true
     };
-    if (!Object.hasOwn(MODES,value.visit)) return {error:'Choose a consultation option.'};
+    if (!Object.prototype.hasOwnProperty.call(MODES,value.visit)) return {error:'Choose a consultation option.'};
     if (value.patientName.length > 70) return {error:'Keep your name within 70 characters.'};
     if (value.city.length < 2 || value.city.length > 80) return {error:'Enter your current city (2–80 characters).'};
-    if (!Object.hasOwn(TIMES,value.time)) return {error:'Choose a preferred time from the list.'};
+    if (!Object.prototype.hasOwnProperty.call(TIMES,value.time)) return {error:'Choose a preferred time from the list.'};
     if (value.visit === 'overseas') {
       if (value.country.length < 2 || value.country.length > 80) return {error:'Enter the country where you will be during the consultation.'};
       if (/^(india|in|bharat|भारत)$/i.test(value.country)) return {error:'For a consultation while in India, select the online-in-India option.'};
@@ -121,4 +121,12 @@
   });
   updateMode();
   form.hidden = false;
+  const fallback = root.document.getElementById('booking-fallback');
+  if (fallback) fallback.hidden = true;
+  const heading = root.document.querySelector('.request-intro h1');
+  function labelMode(){
+    if(heading) heading.textContent=form.elements.namedItem('visit').value==='online'?'Request an online consultation':'Request an appointment';
+  }
+  labelMode();
+  form.addEventListener('change',labelMode);
 })(typeof window !== 'undefined' ? window : globalThis);
