@@ -63,79 +63,72 @@
 
 /* AIHSH shared theme */
 html:root,body.access-page {
- --paper:#fbfaf6;--forest:#263a2a;--olive:#50662f;--lime:#d4e68e;
- --navy:#263a2a;--navy-mid:#354b38;--ink:#243127;--ink-mid:#354b38;
- --green:#50662f;--green-dark:#354b20;--green-mid:#536935;--orange:#50662f;
- --line:#dedfd4;--line-strong:#bec6b2;--muted:#596353;--soft:#f0efe5;
- --cream:#e9eddb;--green-pale:#e9eddb;--navy-pale:#eff1e6;--warm:#fbfaf6;--surface:#f0efe5;
+ --paper:#ffffff;--slate:#354459;--burnt:#ad4207;--peach:#ffb883;
+ --navy:#354459;--navy-mid:#47566c;--ink:#243247;--ink-mid:#47566c;
+ --green:#ad4207;--green-dark:#913505;--green-mid:#c64e09;--orange:#ad4207;
+ --line:#dce1e8;--line-strong:#bac4d1;--muted:#526175;--soft:#f4f6f9;
+ --cream:#fff3e9;--green-pale:#fff3e9;--navy-pale:#edf1f6;--warm:#ffffff;--surface:#f4f6f9;
  --font-sans:Inter,"Helvetica Neue",Arial,sans-serif;--font-serif:Georgia,"Times New Roman",serif;
 }
 html body{background:var(--paper);font-family:var(--font-sans);color:var(--ink)}
-body .topbar,body .topbar.scrolled{background:#f5f5f2;border-color:var(--line);color:#112e40}
+body .topbar,body .topbar.scrolled{background:#ffffff;border-color:var(--line);color:#324055}
 body .topbar .nav-wrap,body .topbar.scrolled .nav-wrap{min-height:78px;gap:16px;padding:9px clamp(18px,2vw,38px)}
 body .topbar .brand{flex:0 1 236px;width:236px}
 body .topbar .main-nav a{font-size:14px;font-weight:550;padding-inline:8px}
 body .topbar .whatsapp,body .btn,body .clinic-contact-bar a{border-radius:100px}
-body .topbar .whatsapp,body .btn.primary,body .btn-primary,body .clinic-contact-bar a:nth-child(2){background:var(--olive);color:white;border-color:var(--olive)}
-body .btn.primary:hover,body .topbar .whatsapp:hover,body .btn-primary:hover{background:#354b20}
-body .btn.secondary{background:var(--paper);border-color:#bac5aa;color:var(--forest)}
-body .btn.secondary:hover{background:#e6efcb}
-body .eyebrow,body.access-page .eyebrow{font-size:12px;letter-spacing:.11em;color:#4d6240}
+body .topbar .whatsapp,body .btn.primary,body .btn-primary,body .clinic-contact-bar a:nth-child(2){background:var(--burnt);color:white;border-color:var(--burnt)}
+body .btn.primary:hover,body .topbar .whatsapp:hover,body .btn-primary:hover{background:#913505}
+body .btn.secondary{background:var(--paper);border-color:#b6c1ce;color:var(--slate)}
+body .btn.secondary:hover{background:#ffeadb}
+body .eyebrow,body.access-page .eyebrow{font-size:12px;letter-spacing:.11em;color:#a84006}
 body main h1:not(:lang(hi)){font-family:var(--font-serif);font-weight:400;letter-spacing:-.035em}
 body :lang(hi):is(h1,h2,h3,.eyebrow){letter-spacing:normal;line-height:1.45}
-body .access-hero.compact-hero,body .consultation-hero,body .request-intro,body .online-alternative,body .reader .lead,body .route-clinic{background:#e9eddb;border-color:#d2dac4}
-body .reader .lead{border-left-color:var(--olive);border-radius:0 12px 12px 0}
-body .reader a{color:#405528}
+body .access-hero.compact-hero,body .consultation-hero,body .request-intro,body .online-alternative,body .reader .lead,body .route-clinic{background:#fff3e9;border-color:#efcfbc}
+body .reader .lead{border-left-color:var(--burnt);border-radius:0 12px 12px 0}
+body .reader a{color:#a43a03}
 body .route-grid,body .visit-card,body .concern,body .blog-card,body .request-aside{border-radius:12px;border-color:var(--line)}
 body .route-grid,body .visit-card{background:white}
-body .international-band,body footer.footer{background:var(--forest);color:#f5f5f2}
-body .international-band .eyebrow,body footer.footer :is(h2,h3,strong){color:var(--lime)}
-body footer.footer :is(p,a,.note,span){color:#f4f5eb}
+body .international-band,body footer.footer{background:var(--slate);color:#ffffff}
+body .international-band .eyebrow,body footer.footer :is(h2,h3,strong){color:var(--peach)}
+body footer.footer :is(p,a,.note,span){color:#ffffff}
 body footer.footer .brand-logo{background:var(--paper);border-radius:8px;padding:10px}
-body .contact-cta{background:#dce7c2;border-color:var(--line)}
-/* Full bleed home feature with the original clinic photograph */
-body:has(.access-hero-grid){--inset:clamp(16px,2.4vw,42px);background:linear-gradient(#0d2c3a 0 165px,var(--paper) 165px);padding-top:var(--inset)}
-body:has(.access-hero-grid) .topbar{width:min(90%,1540px);margin:auto;border:0;border-radius:60px;box-shadow:0 4px 24px #0d2c3a18;top:8px}
-body .access-hero:has(.access-hero-grid){background:linear-gradient(180deg,#0d2c3a,#294957 44%,#425e6c 82%,#526d79);padding:0;border:0;color:#fff}
-body .access-hero-grid{width:min(100%,1720px);padding:0;grid-template-columns:52% 48%;gap:0}
-body .hero-message{padding:clamp(46px,5vw,90px) 3vw clamp(50px,6vw,104px) 8vw}
-body .hero-message h1{font:400 clamp(43px,5vw,86px)/1.055 Georgia,serif;color:#fffdf6;letter-spacing:-.038em}
-body .hero-message h1 span{color:var(--lime);font:italic 400 .9em/1.06 Georgia,serif;margin-top:6px}
-body .hero-message :is(.intro,.note,.hindi,.text-link){color:white}
-body .hero-message .eyebrow{color:var(--lime);margin-bottom:18px}
-body .hero-message .intro{line-height:1.55;font-size:clamp(17px,1.36vw,22px)}
-body .hero-message .text-link{margin-top:5px;color:#e2f3ac}
-body .hero-message .actions{display:flex;gap:12px;flex-wrap:wrap}
-body .hero-message .btn{padding:14px 23px;min-height:52px}
-body .hero-message .btn.primary{border-color:#a6ba74}
-body .hero-message :focus-visible{outline-color:var(--lime)}
-body .access-hero-grid .hero-visual{background:transparent;border-radius:0;position:relative;margin-top:24px}
-body .hero-visual figure img{object-position:50% 20%;mask-image:linear-gradient(90deg,transparent,#000 14%),linear-gradient(180deg,transparent,#000 5%,#000 79%,transparent);mask-composite:intersect}
-body .hero-visual figcaption{background:#fafaf0de;font-size:11px}
-body .hero-visual .hero-caption{padding:18px 5vw 30px 7vw;align-items:center}
-body .hero-caption span{color:white}
-body .care-facts{background:var(--paper)}
-@media(max-width:1100px){
- body .topbar .main-nav a{font-size:13px;padding-inline:5px}
- body:has(.access-hero-grid) .topbar{width:96%}
- body .hero-message{padding-left:5vw}
+body .contact-cta{background:#ffebdd;border-color:var(--line)}
+
+html:root{--brand-orange:#f56813;--brand-slate:#47566c}
+body .topbar{border-top:3px solid var(--brand-orange)}
+body .topbar .main-nav a:hover,body .topbar .main-nav a[aria-current=page]{color:#a93f07;text-decoration-color:var(--brand-orange)}
+body .topbar .whatsapp,body .btn.primary,body .btn-primary,body .clinic-contact-bar a:nth-child(2){background:linear-gradient(115deg,#bf4905,#a73800)}
+body .access-hero.compact-hero,body .consultation-hero,body .request-intro,body .contact-cta,body .online-alternative{background:linear-gradient(115deg,#ffe4d1,#fffaf7 49%,#e2e8f1)}
+body footer.footer,body .international-band{background:linear-gradient(115deg,#47566c,#253247 80%);border-top:4px solid var(--brand-orange)}
+body .reader .lead{border-left-color:var(--brand-orange)}
+body .home-banner{
+ padding:0 0 34px;text-align:center;color:white;overflow:hidden;
+ background:radial-gradient(ellipse 60% 85% at 100% 0%,#f56813 0%,#c16a3a 32%,transparent 85%),radial-gradient(ellipse 65% 90% at 0 15%,#899bb2,#47566c 55%,transparent 100%),linear-gradient(165deg,#47566c 28%,#253247 85%);
 }
-@media(max-width:900px){
- body .access-hero-grid{grid-template-columns:100%}
- body .hero-message{padding:40px 6vw 12px}
- body .hero-message .intro{max-width:620px}
- body .access-hero-grid .hero-visual{margin:12px 0 0}
- body .hero-visual figure{min-height:0;aspect-ratio:1717/916;flex:none}
- body .hero-visual figure img{mask-image:linear-gradient(180deg,transparent,#000 5%,#000 87%,transparent)}
- body .hero-visual .hero-caption{flex-direction:row;padding:16px 6vw 26px}
- body .hero-caption p{font-size:19px}
- body .hero-caption span{font-size:13px}
-}
+.home-banner figure{margin:0 auto;position:relative;width:min(100%,920px);height:clamp(275px,27vw,408px)}
+.home-banner img{width:100%;height:100%;object-fit:cover;object-position:50% 9%;mask-image:linear-gradient(90deg,transparent,#000 23% 77%,transparent),linear-gradient(#000 65%,transparent 100%);mask-composite:intersect}
+.home-banner figcaption{position:absolute;bottom:14%;right:18%;font-size:11px;color:white;background:#263449cc;padding:3px 8px;border-radius:5px}
+body .home-banner h1{margin:0 auto;max-width:none;color:#fff;font-size:clamp(42px,4.5vw,74px);line-height:1.07}
+body .home-banner h1 span{display:block;margin-top:7px;font:italic 400 clamp(24px,2.6vw,40px)/1.15 Georgia,serif;color:#ffb987;letter-spacing:-.02em}
+body .home-banner .actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:22px auto 0;padding:0 14px}
+body .home-banner .btn{min-height:48px;padding:13px 24px}
+body .home-banner .primary{background:linear-gradient(110deg,#ffaf71,#f56813);color:#17202e;border:0}
+body .home-banner .primary:hover{background:#ffbb86}
+.home-banner a:focus-visible{outline-color:white}
+body .home-details{display:grid;grid-template-columns:1.3fr 1fr;gap:36px;padding-block:38px}
+.home-details .intro,.home-details .hindi{margin:10px 0 0;font-size:17px}
+.home-details aside{border-left:3px solid var(--brand-orange);padding-left:24px}
+.home-details aside p{margin:6px 0}
+.home-details .text-link{margin:6px 0;color:#a13b03}
+@media(max-width:1100px){body .topbar .main-nav a{font-size:13px;padding-inline:5px}}
 @media(max-width:800px){
  body .topbar .nav-wrap,body .topbar.scrolled .nav-wrap{min-height:64px;gap:8px;padding:9px 16px}
  body .topbar .brand{width:180px;flex-basis:180px}
- body:has(.access-hero-grid) .topbar{width:calc(100% - 28px);border-radius:32px}
- body .topbar .nav-toggle{border-radius:50%;color:var(--forest)}
- body .hero-message h1{font-size:clamp(36px,10.6vw,56px)}
- body .hero-message .actions .btn{flex:1 1 138px;padding:12px 9px;font-size:14px}
+ body .topbar .nav-toggle{border-radius:50%;color:var(--slate)}
+ body .home-details{grid-template-columns:1fr;gap:20px;padding-block:26px}
+ .home-banner figure{height:auto;aspect-ratio:1.7}
+ .home-banner img{mask-image:linear-gradient(#000 62%,transparent)}
+ .home-banner figcaption{right:4%;bottom:17%;font-size:10px}
+ body .home-banner h1 span{font-size:clamp(18px,5.55vw,30px)}
+ body .home-banner .actions .btn{flex:1 1 126px;max-width:210px;padding:12px 6px;font-size:14px}
 }
