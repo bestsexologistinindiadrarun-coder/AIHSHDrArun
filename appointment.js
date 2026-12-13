@@ -9,7 +9,7 @@
   });
   const TIMES = Object.freeze({flexible:'Flexible',morning:'Morning',afternoon:'Afternoon',evening:'Evening'});
   const NOTES = Object.freeze({
-    clinic: 'Agra doctor consultation: 7 AM–7 PM IST, daily. First consultation ₹500. Reception confirms your appointment before travel.',
+    clinic: 'Agra centre open 24 hours. Doctor consultations by appointment. First consultation ₹500. Reception confirms your appointment before travel.',
     online: 'First online consultation in India: ₹500 via Google Meet. Reception confirms suitability, time, payment arrangements and the joining link.',
     overseas: 'This is an availability enquiry only. The clinic must check the rules for your country of stay and clinical suitability before accepting an appointment or payment.'
   });
