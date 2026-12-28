@@ -892,7 +892,9 @@ body .home-details{display:grid;grid-template-columns:1.3fr 1fr;gap:36px;padding
  body .home-details{grid-template-columns:1fr;gap:20px;padding-block:26px}
 }
 
-body:has(.home-banner){background:linear-gradient(#112c3b 0 130px,#f5efe9 130px);padding-top:16px}
+body:has(.home-banner){background:#112c3b;padding-top:16px}
+body:has(.home-banner) main{background:#f5efe9}
+body:has(.home-banner) .topbar .nav-wrap{border-radius:inherit}
 body:has(.home-banner) .topbar{width:min(94%,1280px);margin:auto;top:8px;border:0;border-radius:40px;background:#faf6f1;box-shadow:0 6px 25px #102b391a}
 body .home-banner{background:linear-gradient(#112c3b,#253f4e 36%,#697b82 65%,#f5efe9 100%);color:white;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:30px max(6%,calc((100% - 1200px)/2)) 0}
 body .home-banner .hero-copy{grid-area:1/1;padding:16px 0 86px;z-index:1}
