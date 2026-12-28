@@ -4,18 +4,31 @@ body .topbar,body .topbar.scrolled,body .topbar .nav-wrap{background:var(--ishh-
 body .topbar .main-nav a,body .topbar .nav-toggle,body .topbar .aih-language summary,body .text-link,body .route-label,body .eyebrow,body .section-title,body .section-heading h2,body .home-details summary,body .concern-title,body .route-card h3{color:var(--ishh-plum)!important}
 body .topbar .main-nav a:is(:hover,.active,[aria-current=page]),body .text-link:hover{color:#94234a!important;text-decoration:underline 2px var(--ishh-coral)!important;text-underline-offset:5px}
 body .topbar .brand-logo{filter:none!important;opacity:1!important}
-body .topbar a.whatsapp,body .btn.primary,body .btn-primary,body .home-banner .btn.primary,body .clinic-contact-bar a:nth-child(2){
- background:var(--ishh-coral)!important;color:#350026!important;border-color:var(--ishh-coral)!important;box-shadow:0 5px 18px #ff62622b!important}
-body .btn.secondary,body .home-banner .btn.secondary,body .clinic-contact-bar a:first-child,body .clinic-contact-bar a:last-child,body footer.footer{background:var(--ishh-plum)!important;color:var(--ishh-ivory)!important;border-color:#ffb8b8!important}
-body .topbar a.whatsapp:hover,body .btn.primary:hover,body .btn.secondary:hover,body .btn-primary:hover{background:var(--ishh-blush)!important;color:var(--ishh-plum)!important}
+body .topbar a.whatsapp,body .btn.primary,body .btn-primary,body .clinic-contact-bar a:nth-child(2){
+ background:#175b5d!important;color:white!important;border-color:#175b5d!important;box-shadow:0 4px 12px #112c3b18!important}
+body .home-banner .btn.primary{background:#bce7da!important;color:#103a40!important;border-color:transparent!important}
+body .btn.secondary,body .home-banner .btn.secondary,body .clinic-contact-bar a:first-child,body .clinic-contact-bar a:last-child{
+ background:#112c3b!important;color:#fff8ed!important;border-color:#99bbb9!important}
+body footer.footer{background:var(--ishh-plum)!important;color:var(--ishh-ivory)!important}
+body .topbar a.whatsapp:hover,body .btn.primary:hover,body .home-banner .btn.primary:hover,body .btn.secondary:hover,body .home-banner .btn.secondary:hover,body .btn-primary:hover{background:#dcf3ed!important;color:#103a40!important}
 body .home-banner h1 em{color:#ffaaa7}
 body .home-banner h1{color:var(--ishh-ivory)}
 body .route-card,body .concern{border-color:#e8cbd8}
 body .soft-band{background-color:var(--ishh-ivory)}
 body .home-details summary::after{color:#94234a}
 body .ishh-notice{background:var(--ishh-ivory);color:var(--ishh-plum);font:14px/1.5 system-ui,sans-serif;text-align:center;padding:9px 14px}
-body:has(.home-banner) .ishh-notice{background:#112c3b;color:#fff8ed;padding:0 12px 12px}
-body:has(.home-banner) .ishh-notice strong{color:#ffb4b0}
 @media(max-width:760px){body .ishh-notice{font-size:12px}body .ishh-notice strong{display:block}body .topbar .main-nav{background:var(--ishh-ivory)!important}}
-body .btn.light{background:var(--ishh-ivory);border:1px solid #cf9cb7;color:var(--ishh-plum)}
-body .btn.light:hover{background:var(--ishh-blush);color:var(--ishh-plum)}
+body .btn.light{background:#f3faf8;border:1px solid #95b9b4;color:#164e50}
+body .btn.light:hover{background:#dcf3ed;color:#103a40}
+.home-banner picture{display:block}
+@media(max-width:800px){
+ body:has(.home-banner){padding-top:10px}
+ body:has(.home-banner) .topbar .nav-wrap{padding:6px 14px;min-height:68px}
+ body:has(.home-banner) .topbar img.brand-logo{width:138px!important}
+ body .topbar .nav-toggle,body .topbar .aih-language summary{min-width:44px;min-height:44px}
+ body .home-banner .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:390px}
+ body .home-banner .actions .btn{min-height:46px;padding:10px 5px;font-size:clamp(13px,3.7vw,15px)}
+ body .clinic-contact-bar{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+ body .clinic-contact-bar a{min-height:44px}
+ body .home-banner figure{margin:12px auto 0;width:min(84%,390px)}
+}
