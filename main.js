@@ -11,12 +11,12 @@
     const logoSpan = brandEl.querySelector('.logo');
     if (logoSpan) {
       const img = logoSpan.querySelector('img');
-      if (img) img.alt = 'Advanced Institute of Hormonal and Sexual Health logo';
+      if (img) img.alt = 'Institute of Sexual & Hormonal Health logo';
     }
     const textSpan = brandEl.querySelector('span:not(.logo)');
     if (textSpan) {
       textSpan.className = 'brand-text';
-      textSpan.innerHTML = '<strong class="brand-name-top">Advanced Institute of</strong><small class="brand-name-sub">Hormonal &amp; Sexual Health</small>';
+      textSpan.innerHTML = '<strong class="brand-name-top">Institute of</strong><small class="brand-name-sub">Sexual &amp; Hormonal Health</small>';
     }
   }
 
